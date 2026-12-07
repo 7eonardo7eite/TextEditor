@@ -39,11 +39,11 @@ static void PreMenu()
 static void Abrir(){
     Console.Clear();
     Console.WriteLine("Qual o caminho do arquivo?");
-    string path = Console.ReadLine();
+    string caminho = Console.ReadLine();
 
-    using(var file = new StreamReader(path))
+    using(StreamReader arquivo = new StreamReader(caminho))
     {
-        Console.WriteLine(file.ReadToEnd());
+        Console.WriteLine(arquivo.ReadToEnd());
     }
 
     Console.WriteLine("");
@@ -71,17 +71,14 @@ static void Editar(){
 static void Salvar (string texto)
 {
     Console.WriteLine("Qual caminho para salvar o arquivo?");
-    var path = Console.ReadLine();
+    var caminho = Console.ReadLine();
 
-    using (var file = new StreamWriter(path))
+    using (StreamWriter arquivo = new StreamWriter(caminho))
     {
-        file.WriteLine(texto);
+        arquivo.WriteLine(texto);
     }
 
-    Console.WriteLine($"Arquivo {path} salvo com sucesso!");
+    Console.WriteLine($"Arquivo {caminho} salvo com sucesso!");
     Console.ReadLine();
     PreMenu();
 }
-
-
-
